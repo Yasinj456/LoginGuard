@@ -1,0 +1,14 @@
+# Development Notes
+
+## July 20, 2026
+
+Implemented:
+- Authentication log parsing
+- Login success/failure counters
+- Username extraction
+- HashMap tracking of failed attempts
+
+Challenges:
+- Learned why HashMap needed to be outside the loop
+- Fixed output appearing multiple times due to placement inside while loop
+- Added checks for incorrect log entries

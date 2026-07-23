@@ -57,6 +57,13 @@ public class LoginGuard {
             System.out.println(ip + ": " + failedIps.get(ip));
 
         }
+        System.out.println("");
+        System.out.println("=== Suspicious IP Addresses ===");
+        for(String ip: failedIps.keySet()) {
+            if(failedIps.get(ip) >= 5) {
+                System.out.println("WARNING: Possible attack from IP " + ip);
+            }
+        }
         }
         catch(FileNotFoundException e) {
             System.out.println("Log file not found");

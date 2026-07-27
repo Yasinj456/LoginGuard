@@ -38,6 +38,13 @@ public class LoginGuard {
             }
         
         }
+        System.out.println("==========");
+        System.out.println("LOGIN REPORT");
+        System.out.println("==========");
+        System.out.println(("Successful Logins: ")+ successfulLogins);
+        System.out.println(("Failed Logins: ") + failedLogins);
+        System.out.println();
+
         System.out.println("Failed Attempts:");
         for(String user: failedAttempts.keySet()) {
             System.out.println(user + ": "+ failedAttempts.get(user));

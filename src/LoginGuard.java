@@ -39,7 +39,7 @@ public class LoginGuard {
             if(line.contains("LOGIN_FAILURE")) {
                 failedLogins++;
                 String username = parts[2];
-                String timeStamps = parts[0];
+                String timeStamp = parts[0];
                 failedAttempts.put(username,failedAttempts.getOrDefault(username, 0)+ 1);
                 String ipAddress = parts[3];
                 failedIps.put(ipAddress,failedIps.getOrDefault(ipAddress, 0)+ 1);
@@ -47,28 +47,65 @@ public class LoginGuard {
                     ArrayList<String> timestamp = new ArrayList<>();
                     failedTimestamps.put(username, timestamp);
                 }
-                failedTimestamps.get(username).add(timeStamps);
+                failedTimestamps.get(username).add(timeStamp);
             }
         
         }
+        printLoginReport(successfulLogins, failedLogins);
+
+        printSuccessfulLogins(successfulAttempts); 
+
+        printFailedLogins(failedAttempts); 
+
+        printSecurityAlerts(failedAttempts, failedTimestamps);
+
+        printFailedIps(failedIps);
+
+        printSuspiciousIps(failedIps);
+
+        printFailedTimeline(failedTimestamps);
+
+        printRiskAnalysis(failedAttempts);
+
+        }
+        catch(FileNotFoundException e) {
+            System.out.println("Log file not found");
+        }
+
+        
+        
+        
+    }
+
+    public static void printLoginReport(int successfulLogins, int failedLogins) {
+
         System.out.println("==========");
         System.out.println("LOGIN REPORT");
         System.out.println("==========");
-        System.out.println(("Successful Logins: ")+ successfulLogins);
-        System.out.println(("Failed Logins: ") + failedLogins);
+        System.out.println("Successful Logins: " + successfulLogins);
+        System.out.println("Failed Logins: " + failedLogins);
         System.out.println();
 
+    }
+
+    public static void printSuccessfulLogins(HashMap<String, Integer> successfulAttempts) {
         System.out.println("Successful Login Activity: ");
         for(String user: successfulAttempts.keySet()) {
             System.out.println(user + ": "+ successfulAttempts.get(user));
         }
         System.out.println("");
 
+    }
+
+    public static void printFailedLogins(HashMap<String, Integer> failedAttempts){
         System.out.println("Failed Attempts:");
         for(String user: failedAttempts.keySet()) {
             System.out.println(user + ": "+ failedAttempts.get(user));
         }
         System.out.println();
+    }
+
+    public static void printSecurityAlerts(HashMap<String, Integer> failedAttempts, HashMap<String, ArrayList<String>> failedTimestamps){
         System.out.println("=== Security Alerts ====");
 
         for(String user: failedAttempts.keySet()) {
@@ -83,6 +120,9 @@ public class LoginGuard {
             }
         }
         System.out.println();
+    }
+
+    public static void printFailedIps(HashMap<String, Integer> failedIps) {
         System.out.println("Failed Attempts by IP:");
 
         for(String ip: failedIps.keySet()) {
@@ -90,6 +130,9 @@ public class LoginGuard {
 
         }
         System.out.println("");
+    }
+
+    public static void printSuspiciousIps(HashMap<String,Integer> failedIps){
         System.out.println("=== Suspicious IP Addresses ===");
         for(String ip: failedIps.keySet()) {
             if(failedIps.get(ip) >= 5) {
@@ -97,16 +140,22 @@ public class LoginGuard {
             }
         }
         System.out.println();
+    }
+
+    public static void printFailedTimeline(HashMap<String, ArrayList<String>> failedTimestamps){
         System.out.println("=== Failed Login Timeline ===");
         for(String user: failedTimestamps.keySet()) {
             System.out.println("User: " + user);
-            for(String timestamps: failedTimestamps.get(user)) {
-                System.out.println(timestamps);
+            for(String timestamp: failedTimestamps.get(user)) {
+                System.out.println(timestamp);
             }
             System.out.println();
 
         }
-        System.out.println("=== User Risk Assessment ===");
+    }
+
+    public static void printRiskAnalysis(HashMap<String, Integer> failedAttempts){
+       System.out.println("=== User Risk Assessment ===");
         System.out.println();
 
         for(String user: failedAttempts.keySet()) {
@@ -128,14 +177,6 @@ public class LoginGuard {
             
             }
             System.out.println();
-        }
-        }
-        catch(FileNotFoundException e) {
-            System.out.println("Log file not found");
-        }
-
-        
-        
-        
+        } 
     }
 }

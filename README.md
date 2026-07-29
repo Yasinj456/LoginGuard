@@ -1,5 +1,7 @@
 # LoginGuard
 
+**Version 1.0 — Java Security Log Analyzer**
+
 ## Overview
 
 LoginGuard is a Java-based security log analyzer created to simulate a simplified task a Security Operations Center (SOC) analyst might perform.

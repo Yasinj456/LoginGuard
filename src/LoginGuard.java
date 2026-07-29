@@ -5,8 +5,7 @@ import java.util.HashMap;
 import java.util.Scanner;
 
 public class LoginGuard {
-    public static void main(String[] args) {       
-        System.out.println("LoginGuard start..");
+    public static void main(String[] args) {    
 
         File logFile = new File("../logs/auth_log.txt");
 
@@ -79,9 +78,10 @@ public class LoginGuard {
 
     public static void printLoginReport(int successfulLogins, int failedLogins) {
 
-        System.out.println("==========");
-        System.out.println("LOGIN REPORT");
-        System.out.println("==========");
+        System.out.println("========================================");
+        System.out.println("              LOGIN REPORT");
+        System.out.println("========================================");
+
         System.out.println("Successful Logins: " + successfulLogins);
         System.out.println("Failed Logins: " + failedLogins);
         System.out.println();
@@ -89,7 +89,10 @@ public class LoginGuard {
     }
 
     public static void printSuccessfulLogins(HashMap<String, Integer> successfulAttempts) {
-        System.out.println("Successful Login Activity: ");
+        System.out.println("========================================");
+        System.out.println("      SUCCESSFUL LOGIN ACTIVITY");
+        System.out.println("========================================");
+
         for(String user: successfulAttempts.keySet()) {
             System.out.println(user + ": "+ successfulAttempts.get(user));
         }
@@ -98,7 +101,10 @@ public class LoginGuard {
     }
 
     public static void printFailedLogins(HashMap<String, Integer> failedAttempts){
-        System.out.println("Failed Attempts:");
+        System.out.println("========================================");
+        System.out.println("         FAILED LOGIN ATTEMPTS");
+        System.out.println("========================================");
+
         for(String user: failedAttempts.keySet()) {
             System.out.println(user + ": "+ failedAttempts.get(user));
         }
@@ -106,24 +112,27 @@ public class LoginGuard {
     }
 
     public static void printSecurityAlerts(HashMap<String, Integer> failedAttempts, HashMap<String, ArrayList<String>> failedTimestamps){
-        System.out.println("=== Security Alerts ====");
+        System.out.println("========================================");
+        System.out.println("          SECURITY ALERTS");
+        System.out.println("========================================");
 
         for(String user: failedAttempts.keySet()) {
             if(failedAttempts.get(user) >= 5){
-                System.out.println("WARNING: Possible brute-force attack detected for user " + user);
-                System.out.println("User: " + user);
-                System.out.println("Failed Attempts: " + failedAttempts.get(user));
-
-                System.out.println("First Attempt: " + failedTimestamps.get(user).get(0));
-
-                System.out.println("Last Attempt: " + failedTimestamps.get(user).get(failedTimestamps.get(user).size()-1));
+                System.out.println("[HIGH RISK] Possible brute-force attack detected");
+                System.out.println("User            : " + user);
+                System.out.println("Failed Attempts : " + failedAttempts.get(user));
+                System.out.println("First Attempt   : " + failedTimestamps.get(user).get(0));
+                System.out.println("Last Attempt    : " + failedTimestamps.get(user).get(failedTimestamps.get(user).size()-1));
+                System.out.println("----------------------------------------");
             }
         }
         System.out.println();
     }
 
     public static void printFailedIps(HashMap<String, Integer> failedIps) {
-        System.out.println("Failed Attempts by IP:");
+        System.out.println("========================================");
+        System.out.println("        FAILED ATTEMPTS BY IP");
+        System.out.println("========================================");
 
         for(String ip: failedIps.keySet()) {
             System.out.println(ip + ": " + failedIps.get(ip));
@@ -133,18 +142,24 @@ public class LoginGuard {
     }
 
     public static void printSuspiciousIps(HashMap<String,Integer> failedIps){
-        System.out.println("=== Suspicious IP Addresses ===");
+        System.out.println("========================================");
+        System.out.println("       SUSPICIOUS IP ADDRESSES");
+        System.out.println("========================================");
         for(String ip: failedIps.keySet()) {
             if(failedIps.get(ip) >= 5) {
-                System.out.println("WARNING: Possible attack from IP " + ip);
+                System.out.println("[HIGH RISK]: Possible attack from IP " + ip);
             }
         }
         System.out.println();
     }
 
     public static void printFailedTimeline(HashMap<String, ArrayList<String>> failedTimestamps){
-        System.out.println("=== Failed Login Timeline ===");
+        System.out.println("========================================");
+        System.out.println("        FAILED LOGIN TIMELINE");
+        System.out.println("========================================");
+
         for(String user: failedTimestamps.keySet()) {
+            System.out.println("----------------------------------------");
             System.out.println("User: " + user);
             for(String timestamp: failedTimestamps.get(user)) {
                 System.out.println(timestamp);
@@ -155,25 +170,30 @@ public class LoginGuard {
     }
 
     public static void printRiskAnalysis(HashMap<String, Integer> failedAttempts){
-       System.out.println("=== User Risk Assessment ===");
+        System.out.println("========================================");
+        System.out.println("        USER RISK ASSESSMENT");
+        System.out.println("========================================");
         System.out.println();
 
         for(String user: failedAttempts.keySet()) {
             int failures = failedAttempts.get(user);
             if(failures <= 2) {
-                System.out.println("User: " + user);
-                System.out.println("Failed Attempts: " + failures);
-                System.out.println("Risk: LOW");
+                System.out.println("User            : " + user);
+                System.out.println("Failed Attempts : " + failures);
+                System.out.println("Risk Level      : LOW");
+                System.out.println("----------------------------------------");
             }
             else if(failures <= 4) {
-                System.out.println("User: " + user);
-                System.out.println("Failed Attempts: " + failures);
-                System.out.println("Risk: MEDIUM");
+                System.out.println("User            : " + user);
+                System.out.println("Failed Attempts : " + failures);
+                System.out.println("Risk Level      : MEDIUM");
+                System.out.println("----------------------------------------");
             }
             else{
-                System.out.println("User: " + user);
-                System.out.println("Failed Attempts: " + failures);
-                System.out.println("Risk: HIGH");
+                System.out.println("User            : " + user);
+                System.out.println("Failed Attempts : " + failures);
+                System.out.println("Risk Level      : HIGH");
+                System.out.println("----------------------------------------");
             
             }
             System.out.println();
